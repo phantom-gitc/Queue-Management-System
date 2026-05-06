@@ -119,6 +119,23 @@ button:hover {
   border-radius: 8px;
 }
 
+.queue-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.queue-summary div {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.75rem;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
 .queue-list {
   display: grid;
   gap: 1rem;
@@ -131,6 +148,7 @@ button:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
 }
 
 .customer-info h3 {
@@ -139,7 +157,7 @@ button:hover {
 }
 
 .customer-info p {
-  margin: 0.5rem 0;
+  margin: 0.35rem 0;
   color: var(--text-secondary);
 }
 
