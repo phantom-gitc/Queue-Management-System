@@ -15,26 +15,26 @@ const QueueForm = ({onAdd}) => {
 
     if(!name.trim() || !service.trim()) return
 
-    onAdd(name , service);
+    onAdd({name , service});
     setName('');
     setService('');
 
   }
   return (
     <div>
-      <form className="queue-form">
+      <form className="queue-form" onSubmit={handleSubmit}>
         <h2>Add To Queue</h2>
 
         <div className="form-group">
           <input type="text" 
           placeholder="Customer Name"
-          onChange={(e)=>{e.target.value}}
+          onChange={(e)=>setName(e.target.value)}
           value={name}
            />
         </div>
 
         <div className="form-group">
-          <select value={service} onChange={(e)=>{e.target.value}}>
+          <select value={service} onChange={(e)=>setService(e.target.value)}>
 
             <option value="">Select Service</option>
             <option value="cunsoltation">Cunsoltation</option>

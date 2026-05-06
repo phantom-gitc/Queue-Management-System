@@ -1,4 +1,5 @@
 import "./App.css";
+import Display from "./components/Display";
 import QueueForm from "./components/QueueForm";
 import { useState } from "react";
 
@@ -11,9 +12,9 @@ const App = () => {
 
   const updateStatus = (id, newStatus) => {
     setQueue(
-      queue.map((customer) => {
-        customer.id === id ? { ...customer, status: newStatus } : customer;
-      }),
+      queue.map((customer) =>
+        customer.id === id ? { ...customer, status: newStatus } : customer,
+      ),
     );
   };
 
@@ -29,8 +30,13 @@ const App = () => {
       </header>
 
       <main>
-        <QueueForm onAdd={addToQueue } />
-        <h1>Queue Content</h1>
+        <QueueForm onAdd={addToQueue} />
+
+        <Display
+          queue={queue}
+          onUpdateStatus={updateStatus}
+          onRemoveQueue={removeQueue}
+        />
       </main>
     </div>
   );
